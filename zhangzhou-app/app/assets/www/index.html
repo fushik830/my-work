@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F7F2E7">
+<title>漫步漳州</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ==================== 首页 ==================== -->
+  <section class="view is-active" id="view-home">
+    <div class="hero">
+      <img class="hero-img" src="img/hero.jpg" alt="闽南红砖古厝的燕尾脊">
+      <div class="hero-grad"></div>
+      <div class="hero-top">
+        <div class="brandmark">
+          <span class="seal seal-sm">漳</span>
+          <span class="brand-name">漫步漳州</span>
+        </div>
+        <span class="hero-badge">本地指南</span>
+      </div>
+      <div class="hero-copy">
+        <p class="hero-kicker">福建 · 漳州　ZHANGZHOU</p>
+        <h1>山海之间，<br><span>一座慢城</span></h1>
+        <p class="hero-sub">给第一次来的人，一份本地人的讲解</p>
+      </div>
+    </div>
+
+    <div class="home-body">
+      <button class="ask-card" id="homeAsk">
+        <span class="ask-orb">AI</span>
+        <span class="ask-text">
+          <b>想知道漳州的什么？</b>
+          <small>文化、建筑、小吃、方言……直接问</small>
+        </span>
+        <span class="ask-arrow" id="askArrow"></span>
+      </button>
+
+      <section class="stats">
+        <div class="stat"><b>1300<small>+</small></b><span>年建州史</span></div>
+        <div class="stat"><b>4<small>区</small>7<small>县</small></b><span>芗城 · 龙文 · 龙海 · 长泰</span></div>
+        <div class="stat"><b>40<small>%+</small></b><span>台胞祖籍漳州</span></div>
+        <div class="stat"><b>715<small>km</small></b><span>大陆海岸线</span></div>
+      </section>
+
+      <section class="block">
+        <div class="sec-head">
+          <div><p class="kicker">START HERE</p><h2>从哪里开始</h2></div>
+          <button class="sec-more" data-go="explore">全部<i class="chev"></i></button>
+        </div>
+        <div class="topic-grid" id="topicGrid"></div>
+      </section>
+
+      <section class="block">
+        <div class="sec-head">
+          <div><p class="kicker">MYTHS</p><h2>三个最容易误会的事</h2></div>
+          <span class="sec-note">先破梗，再认识</span>
+        </div>
+        <div class="myth-scroll" id="mythScroll"></div>
+      </section>
+
+      <section class="block">
+        <div class="sec-head">
+          <div><p class="kicker">LOCAL TONGUE</p><h2>今日一句闽南话</h2></div>
+          <button class="sec-more" id="nextDialect">换一句<i class="chev"></i></button>
+        </div>
+        <div class="dialect-card" id="dialectCard"></div>
+      </section>
+
+      <section class="block">
+        <div class="sec-head">
+          <div><p class="kicker">TWO DAYS</p><h2>两天，走完山与海</h2></div>
+          <button class="sec-more" id="routeMore">看路线<i class="chev"></i></button>
+        </div>
+        <button class="route-card" id="routeCard">
+          <div class="route-day"><span>DAY 1</span><b>古城线</b><small>卤面 · 骑楼 · 文庙 · 江边夜色</small></div>
+          <div class="route-line"></div>
+          <div class="route-day"><span>DAY 2</span><b>土楼线</b><small>田螺坑 · 和贵楼 · 云水谣</small></div>
+        </button>
+      </section>
+
+      <footer class="home-foot">
+        内容依据《漫步漳州》文档与《漳州介绍》PPT 整理，并参考漳州市政府等公开资料。<br>
+        本应用为学习作品，景点与营业信息请以官方发布为准。
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== 问 AI ==================== -->
+  <section class="view view-chat" id="view-chat">
+    <header class="chat-head">
+      <div class="chat-id">
+        <span class="seal seal-sm">漳</span>
+        <div class="chat-id-text">
+          <b>问 AI · 漳州通</b>
+          <small id="aiState">资料库增强 · 未配置接口</small>
+        </div>
+      </div>
+      <button class="icon-btn" id="chatSettings" aria-label="设置"></button>
+    </header>
+
+    <div class="chat-scroll" id="chatScroll">
+      <div class="chat-empty" id="chatEmpty">
+        <div class="chat-empty-seal">漳</div>
+        <h3>想从哪儿开始？</h3>
+        <p>我熟悉漳州的城、食、人、话。你可以直接问，也可以点下面的问题。</p>
+        <button class="api-nudge" id="apiNudge" type="button">
+          <span class="api-nudge-dot">AI</span>
+          <span class="api-nudge-text"><b>还没接入大模型？</b>填一个 API Key，问法就不用挑。</span>
+          <span class="api-nudge-go">去设置 ›</span>
+        </button>
+        <div class="sug-list" id="sugList"></div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+    </div>
+
+    <div class="composer">
+      <div class="composer-note" id="composerNote">回答由 AI 结合本地资料生成，可能有误，请以官方信息为准</div>
+      <div class="composer-row">
+        <textarea id="chatInput" rows="1" placeholder="问问漳州的事……" enterkeyhint="send"></textarea>
+        <button class="send-btn" id="sendBtn" aria-label="发送"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 知识库 ==================== -->
+  <section class="view" id="view-explore">
+    <header class="page-head">
+      <div><p class="kicker">KNOWLEDGE</p><h2>漳州知识库</h2></div>
+      <span class="count-badge" id="kbCount">22 篇</span>
+    </header>
+    <div class="search-wrap">
+      <span class="search-ico" id="searchIco"></span>
+      <input id="searchInput" type="search" placeholder="搜一座城、一碗面、一句乡音" autocomplete="off">
+      <button class="search-clear" id="searchClear" aria-label="清空">×</button>
+    </div>
+    <div class="cat-scroll" id="catScroll"></div>
+    <div class="explore-list" id="exploreList"></div>
+  </section>
+
+  <!-- ==================== 我的 ==================== -->
+  <section class="view" id="view-me">
+    <header class="page-head">
+      <div><p class="kicker">SETTINGS</p><h2>我的</h2></div>
+    </header>
+
+    <div class="profile-card">
+      <span class="seal">漳</span>
+      <div class="profile-text">
+        <b>漫步漳州</b>
+        <small>版本 1.0.1 · 为第一次来漳州的人准备</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>AI 接口</h3>
+        <span class="pill" id="apiState">未配置</span>
+      </div>
+      <p class="muted">支持任意 OpenAI 兼容接口（DeepSeek、通义千问、Kimi、智谱等）。密钥只保存在本机，不会上传到别处。</p>
+      <div class="provider-row" id="providers"></div>
+      <label class="field-label" for="baseUrl">接口地址</label>
+      <input class="field" id="baseUrl" type="url" placeholder="https://api.deepseek.com/v1" autocapitalize="off" autocorrect="off">
+      <label class="field-label" for="model">模型名称</label>
+      <input class="field" id="model" type="text" placeholder="deepseek-chat" autocapitalize="off" autocorrect="off">
+      <label class="field-label" for="apiKey">API Key</label>
+      <div class="key-row">
+        <input class="field" id="apiKey" type="password" placeholder="sk-..." autocapitalize="off" autocorrect="off">
+        <button class="eye-btn" id="eyeBtn" type="button">显示</button>
+      </div>
+      <div class="row-btns">
+        <button class="btn primary" id="saveApi" type="button">保存并测试</button>
+        <button class="btn ghost" id="clearApi" type="button">清除</button>
+      </div>
+      <div class="test-msg" id="apiTestMsg"></div>
+    </div>
+
+    <div class="card">
+      <h3>回答偏好</h3>
+      <div class="seg" id="lenSeg">
+        <button data-len="short" type="button">简短</button>
+        <button data-len="normal" class="is-on" type="button">适中</button>
+        <button data-len="long" type="button">详细</button>
+      </div>
+      <p class="muted">影响 AI 回答的篇幅，离线资料模式不受影响。</p>
+    </div>
+
+    <div class="card">
+      <h3>关于</h3>
+      <p class="about-p">「漫步漳州」是一个面向外地游客的漳州介绍工具。它把《漫步漳州》文档与《漳州介绍》PPT 里的内容整理成可检索的知识库，再交给大模型用本地人的口吻讲出来。</p>
+      <p class="about-p">主要资料来源：漳州市人民政府门户网站、芗城区人民政府、漳州市统计局、福建日报、厦门市人民政府门户网站、中国政府网等。</p>
+      <p class="about-p muted">本应用为课程学习作品，非官方应用。AI 生成内容可能有误，出行前请以官方信息为准。</p>
+    </div>
+
+    <button class="btn danger-ghost" id="clearChat" type="button">清空对话记录</button>
+    <p class="foot-note">漫步漳州 · v1.0.1<br>Made for people who just arrived.</p>
+  </section>
+
+  <!-- ==================== 详情页 ==================== -->
+  <div class="detail" id="detail" aria-hidden="true">
+    <div class="detail-scroll" id="detailScroll">
+      <div class="detail-hero" id="detailHero">
+        <div class="detail-hero-grad"></div>
+        <button class="detail-back" id="detailBack" aria-label="返回"></button>
+        <div class="detail-hero-copy">
+          <p class="kicker" id="detailCat">ZHANGZHOU</p>
+          <h2 id="detailTitle"></h2>
+          <p id="detailSub"></p>
+        </div>
+      </div>
+      <div class="detail-body">
+        <p class="detail-summary" id="detailSummary"></p>
+        <div class="facts" id="detailFacts"></div>
+        <div id="detailContent"></div>
+        <div class="detail-src">
+          <p class="kicker">SOURCES</p>
+          <ul id="detailSources"></ul>
+        </div>
+        <div class="detail-related" id="detailRelated"></div>
+      </div>
+      <div class="detail-cta">
+        <button class="btn primary wide" id="detailAsk">继续问 AI 关于它的事</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 底栏 ==================== -->
+  <nav class="tabbar">
+    <button class="tab is-on" data-view="home" type="button"><i data-ic="home"></i><span>首页</span></button>
+    <button class="tab" data-view="chat" type="button"><i data-ic="chat"></i><span>问 AI</span></button>
+    <button class="tab" data-view="explore" type="button"><i data-ic="book"></i><span>知识库</span></button>
+    <button class="tab" data-view="me" type="button"><i data-ic="user"></i><span>我的</span></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
